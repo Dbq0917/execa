@@ -66,6 +66,23 @@ const sourceResult = destinationResult.pipedFrom[0];
 console.log(sourceResult.stdout); // Full output of `npm run build`
 ```
 
+The whole chain is also summarized by [`result.pipedChain`](api.md#resultpipedchain), in order, from the first subprocess to the destination. Each item includes the subprocess' `command`, `durationMs`, `exitCode` and whether it `failed`. When the chain fails, this is set on the thrown [error](#errors) too, including the subprocesses that are still running: their `durationMs` and `exitCode` are `undefined` until they exit.
+
+```js
+try {
+	await execa`npm run build`
+		.pipe`sort`
+		.pipe`head -n 2`;
+} catch (error) {
+	console.error(error.pipedChain);
+	// [
+	//   {command: 'npm run build', durationMs: 1532.4, exitCode: 2, failed: true, ...},
+	//   {command: 'sort', durationMs: 1533.1, exitCode: 0, failed: false, ...},
+	//   {command: 'head -n 2', durationMs: undefined, exitCode: undefined, failed: false, ...},
+	// ]
+}
+```
+
 ## Iterate, stream and IPC
 
 Just like a regular subprocess, the value returned by `subprocess.pipe()` can be [iterated](lines.md#progressive-splitting) over its output lines, [converted to a readable stream](streams.md#converting-a-subprocess-to-a-stream), or used to exchange [IPC messages](ipc.md) with the destination subprocess.

@@ -7,6 +7,7 @@ import {
 	ExecaSyncError,
 	type Result,
 	type SyncResult,
+	type PipedChain,
 } from '../../index.js';
 
 type AnyChunk = string | Uint8Array | string[] | unknown[] | undefined;
@@ -36,6 +37,7 @@ expectTypeOf(unicornsResult.signalDescription).toBe<string | undefined>();
 expectTypeOf(unicornsResult.cwd).toBe<string>();
 expectTypeOf(unicornsResult.durationMs).toBe<number>();
 expectTypeOf(unicornsResult.pipedFrom).toBe<Array<Result | ExecaError>>();
+expectTypeOf(unicornsResult.pipedChain).toBe<PipedChain | undefined>();
 
 const unicornsResultSync = execaSync('unicorns', {all: true});
 expectTypeOf(unicornsResultSync).toBeAssignableTo<SyncResult>();
@@ -54,6 +56,7 @@ expectTypeOf(unicornsResultSync.signalDescription).toBe<string | undefined>();
 expectTypeOf(unicornsResultSync.cwd).toBe<string>();
 expectTypeOf(unicornsResultSync.durationMs).toBe<number>();
 expectTypeOf(unicornsResultSync.pipedFrom).toBe<[]>();
+expectTypeOf(unicornsResultSync.pipedChain).toBe<undefined>();
 
 const error = new Error('.');
 if (error instanceof ExecaError) {
@@ -77,6 +80,7 @@ if (error instanceof ExecaError) {
 	expectTypeOf(error.code).toBe<string | undefined>();
 	expectTypeOf(error.cause).toBe<unknown>();
 	expectTypeOf(error.pipedFrom).toBe<Array<Result | ExecaError>>();
+	expectTypeOf(error.pipedChain).toBe<PipedChain | undefined>();
 }
 
 const errorSync = new Error('.');
@@ -101,4 +105,5 @@ if (errorSync instanceof ExecaSyncError) {
 	expectTypeOf(errorSync.code).toBe<string | undefined>();
 	expectTypeOf(errorSync.cause).toBe<unknown>();
 	expectTypeOf(errorSync.pipedFrom).toBe<[]>();
+	expectTypeOf(errorSync.pipedChain).toBe<undefined>();
 }

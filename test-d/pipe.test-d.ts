@@ -7,6 +7,7 @@ import {
 	execaSync,
 	$,
 	type Result,
+	type PipedChain,
 	type Message,
 } from '../index.js';
 
@@ -22,6 +23,15 @@ const bufferResult = await bufferSubprocess;
 type BufferExecaReturnValue = typeof bufferResult;
 type EmptyExecaReturnValue = Result<{}>;
 type ShortcutExecaReturnValue = Result<typeof pipeOptions>;
+
+const chainPipeResult = await subprocess.pipe(subprocess);
+const chainScriptPipeResult = await scriptSubprocess.pipe(subprocess);
+const chainDeepPipeResult = await subprocess.pipe(subprocess).pipe(subprocess);
+const chainPlainResult = await subprocess;
+expectTypeOf(chainPipeResult.pipedChain).toBe<PipedChain | undefined>();
+expectTypeOf(chainScriptPipeResult.pipedChain).toBe<PipedChain | undefined>();
+expectTypeOf(chainDeepPipeResult.pipedChain).toBe<PipedChain | undefined>();
+expectTypeOf(chainPlainResult.pipedChain).toBe<PipedChain | undefined>();
 
 expectTypeOf(await subprocess.pipe(subprocess)).not.toBe<BufferExecaReturnValue>();
 expectTypeOf(await scriptSubprocess.pipe(subprocess)).not.toBe<BufferExecaReturnValue>();

@@ -624,6 +624,18 @@ This array is initially empty and is populated each time the [`subprocess.pipe()
 
 [More info.](pipe.md#result)
 
+### result.pipedChain
+
+_Type:_ `Array<{command, escapedCommand, durationMs, exitCode, failed}> | undefined`
+
+Ordered summary of each subprocess of a [`subprocess.pipe()`](#subprocesspipefile-arguments-options) chain, from the first subprocess to this one.
+
+This is only set on the [result](#result) or [error](#execaerror) of a `subprocess.pipe()` promise, and is `undefined` otherwise. It is available as soon as the promise settles, without waiting for subprocesses that are still running.
+
+`durationMs` and `exitCode` are `undefined` for the subprocesses that have not exited yet.
+
+[More info.](pipe.md#result)
+
 ### result.command
 
 _Type:_ `string`

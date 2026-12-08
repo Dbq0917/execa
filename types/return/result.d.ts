@@ -6,6 +6,7 @@ import type {ResultAll} from './result-all.js';
 import type {ResultStdioArray} from './result-stdio.js';
 import type {ResultStdioNotAll} from './result-stdout.js';
 import type {ResultIpcOutput} from './result-ipc.js';
+import type {PipedChain} from './piped-chain.js';
 
 export declare abstract class CommonResult<
 	IsSync extends boolean,
@@ -64,6 +65,15 @@ export declare abstract class CommonResult<
 	This array is initially empty and is populated each time the `subprocess.pipe()` method resolves.
 	*/
 	pipedFrom: Unless<IsSync, Array<Result | ExecaError>, []>;
+
+	/**
+	Ordered summary of each subprocess of this `subprocess.pipe()` chain, from the first subprocess to this one.
+
+	This is only set on the result or error of a `subprocess.pipe()` promise, and is `undefined` otherwise.
+
+	`durationMs` and `exitCode` are `undefined` for the subprocesses that have not exited yet.
+	*/
+	pipedChain: Unless<IsSync, PipedChain | undefined, undefined>;
 
 	/**
 	The file and arguments that were run.
